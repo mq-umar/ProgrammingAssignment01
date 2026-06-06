@@ -1,9 +1,9 @@
 package org.example;
 
 public class SoftwareTicket extends Ticket {
-    private final String system;         // e.g., "Email", "LMS", "VPN"
-    private final boolean securityIssue;  // true if security-related
-    private final boolean affectsLogin;   // true if blocks login
+    private final String system;
+    private final boolean securityIssue;
+    private final boolean affectsLogin;
 
     public SoftwareTicket(int id, String requester, int priority, int daysOpen,
                           String system, boolean securityIssue, boolean affectsLogin) {
@@ -13,23 +13,34 @@ public class SoftwareTicket extends Ticket {
         this.affectsLogin = affectsLogin;
     }
 
-    public String getSystem() { return system; }
-    public boolean isSecurityIssue() { return securityIssue; }
-    public boolean isAffectsLogin() { return affectsLogin; }
+    public String getSystem() {
+        return system;
+    }
 
-    // -----------------------------------------
-    // TODO #3 (Inheritance)
-    // Implement urgencyScore() for software tickets.
-    // Suggested scoring:
-    //   score = priority*10 + daysOpen
-    //   + (securityIssue ? 25 : 0)
-    //   + (affectsLogin ? 15 : 0)
-    //   + (system equalsIgnoreCase "VPN" ? 8 : 0)
-    // Return the final score.
-    // -----------------------------------------
+    public boolean isSecurityIssue() {
+        return securityIssue;
+    }
+
+    public boolean isAffectsLogin() {
+        return affectsLogin;
+    }
+
     @Override
     public int urgencyScore() {
-        // TODO #3
-        return -1;
+        int score = getPriority() * 10 + getDaysOpen();
+
+        if (securityIssue) {
+            score += 25;
+        }
+
+        if (affectsLogin) {
+            score += 15;
+        }
+
+        if (system.equalsIgnoreCase("VPN")) {
+            score += 8;
+        }
+
+        return score;
     }
 }
